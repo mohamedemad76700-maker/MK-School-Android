@@ -1,3 +1,10 @@
+# WARNING - Render Free limits (https://render.com/docs/free):
+#  * Free Postgres expires 30 days after creation and is DELETED with all data 14 days later.
+#    Before it expires, upgrade the database to a paid plan or restore into a new one.
+#  * Free web services have an ephemeral filesystem: uploaded receipts, student files and
+#    videos under MEDIA_ROOT are lost on every deploy, restart and spin-down (after 15 idle minutes).
+#  * Free Key Value does not persist data across restarts.
+# For real use, move `plan` to a paid plan and attach a persistent disk to the web service.
 services:
   - type: web
     name: mk-school-api
