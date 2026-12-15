@@ -812,7 +812,13 @@ async function initDatabase(): Promise<void> {
   await mkdir(MEDIA_ROOT, { recursive: true });
   await mkdir(path.join(MEDIA_ROOT, 'uploads'), { recursive: true });
   await mkdir(path.join(MEDIA_ROOT, 'hls'), { recursive: true });
-  await pool.query('SELECT 1');
+  try { await pool.query('SELECT 1'); }
+  catch (error) {
+    // On Render Free, Postgres expires 30 days after creation and is deleted 14 days later.
+    // Say so in the log instead of leaving only a bare connection error and a crash loop.
+    const reason = error instanceof Error ? error.message : String(error);
+    throw new Error(`Database is unreachable (${reason}). If DATABASE_URL points to a Render Free Postgres, it may have expired or been deleted: create a new database and update DATABASE_URL.`, { cause: error });
+  }
   const migrationsDir = path.join(ROOT, 'migrations');
   const files = (await readdir(migrationsDir)).filter(f => /^\d+.*\.sql$/.test(f)).sort();
   for (const file of files) await pool.query(await readFile(path.join(migrationsDir, file), 'utf8'));

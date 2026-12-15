@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "node scripts/check-app.cjs"
+    "test": "cap copy android && node scripts/check-app.cjs"
   },
   "keywords": [],
   "author": "",
