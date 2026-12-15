@@ -37,6 +37,9 @@ for (const domain of ['root', 'file', 'database', 'sharedpref', 'external', 'dev
     `legacy Android backup rules must exclude ${domain}`);
 }
 
+const mainActivity = read('android/app/src/main/java/com/mkschool/mobile/MainActivity.java');
+assert.match(mainActivity, /FLAG_SECURE/, 'Android window must keep FLAG_SECURE to block screen capture of paid content');
+
 const html = fs.readFileSync(path.join(webDir, 'index.html'), 'utf8');
 assert.match(html, /assets\/js\/10-ai-assistant-bubble\.js/, 'student AI bubble must be loaded');
 assert.ok(fs.existsSync(path.join(webDir, 'assets', 'js', '10-ai-assistant-bubble.js')));

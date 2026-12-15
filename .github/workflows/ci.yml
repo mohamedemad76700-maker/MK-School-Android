@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  app-and-backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            video_engine_backend/package-lock.json
+      - name: Frontend and Android asset checks
+        run: |
+          npm ci
+          npm test
+      - name: Backend typecheck, tests and build
+        working-directory: video_engine_backend
+        run: |
+          npm ci
+          npm run typecheck
+          npm test
+          npm run build
